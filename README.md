@@ -4,7 +4,7 @@ A Vue 3 test application for experimenting with different body scroll lock appro
 
 ## 🎯 Purpose
 
-When building chat interfaces or modals with scrollable content, preventing the background from scrolling on iOS Safari is notoriously difficult. This project provides a testing ground for 5 different approaches.
+When building chat interfaces or modals with scrollable content, preventing the background from scrolling on iOS Safari is notoriously difficult. This project provides a testing ground for 4 different approaches.
 
 ## 🚀 Quick Start
 
@@ -29,29 +29,24 @@ npm run dev
 ## 🔬 Available Methods
 
 ### Method 1: Overflow Hidden
-- **Approach**: `overflow: hidden` on body
+- **Approach**: Simple `overflow: hidden` on body
 - **Pros**: Simple, works on desktop
 - **Cons**: Often fails on iOS Safari
 
-### Method 2: Position Fixed
-- **Approach**: `position: fixed` with top offset
-- **Pros**: Better iOS support
-- **Cons**: Can cause scroll position jump, requires scroll restoration
-
-### Method 3: Combo (Fixed + Overscroll)
+### Method 2: Combo (Fixed + Overscroll)
 - **Approach**: Fixed position + `overscroll-behavior: none`
 - **Pros**: Most reliable for iOS Safari
 - **Cons**: Requires careful scroll position management
 
-### Method 4: Prevent Touch Events
-- **Approach**: Prevents all `touchmove` events
-- **Pros**: Forceful prevention
+### Method 3: Prevent Touch Events
+- **Approach**: Prevents all `touchmove` events on body
+- **Pros**: Forceful prevention, works well on iOS
 - **Cons**: Can affect other interactions
 
-### Method 5: Selective Touch Prevention
-- **Approach**: Prevents `touchmove` only on body, allows on chat
-- **Pros**: More refined control
-- **Cons**: Complex implementation
+### Method 4: Selective Touch Prevention
+- **Approach**: Prevents `touchmove` only on body, allows on chat window
+- **Pros**: More refined control, best balance
+- **Cons**: More complex implementation
 
 ## 🧪 How to Test
 
@@ -64,7 +59,7 @@ npm run dev
 
 ## 🛠️ Key Features
 
-- ✅ Toggle between 5 different scroll lock methods
+- ✅ Toggle between 4 different scroll lock methods
 - ✅ Visual lock status indicator
 - ✅ Scrollable chat window with textarea
 - ✅ Long background content for testing
