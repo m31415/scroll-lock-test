@@ -1,0 +1,39 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* Prevent font size adjustments on iOS */
+  -webkit-text-size-adjust: 100%;
+  /* Smooth scrolling */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  /* Prevent horizontal scroll */
+  overflow-x: hidden;
+  /* Better font rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scroll lock methods */
+body.scroll-lock-overflow {
+  overflow: hidden;
+}
+
+body.scroll-lock-combo {
+  position: fixed;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Disable interaction with background content only */
+body.scroll-lock-combo .background-content {
+  pointer-events: none;
+}
